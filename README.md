@@ -2,6 +2,8 @@
 
 Enter smart-scale-style body composition into Garmin Connect when you don't have a smart scale. Garmin's own app only lets you enter weight; this lets you add BMI, body fat, body water, muscle mass, bone mass, visceral fat, metabolic age, BMR and physique rating.
 
+Available for **Windows** and **Android**. The two apps are separate: they do not share data, and either can be used on its own.
+
 Each measurement is uploaded the same way a smart scale does it, so the values show up on the weight screen in Garmin Connect.
 
 <img width="679" height="933" alt="image" src="https://github.com/user-attachments/assets/a5ff40a9-274a-496c-b5a1-6736d34df3ef" />
@@ -18,6 +20,18 @@ You don't need Python or anything else installed.
 
 To stop the app, click **Close app** at the top of the page. If you just close the browser tab, the app closes itself about three minutes later. To uninstall it, use **Settings → Apps → Installed apps**.
 
+## Install (Android)
+
+The Android app is a signed, sideloaded APK for Android 8.0 or newer. It installs as **Body Metrics** with its own package id and does not share data with the Windows app.
+
+1. Download [BodyMetrics-android-1.2.2.apk](https://github.com/slipx06/garmin-body-metrics/releases/tag/android-v1.2.2).
+2. Open the file and allow installs from your browser or file manager when Android asks.
+3. Sign in with your Garmin account. Your password is entered only on Garmin's own page.
+
+To update, download a newer APK and install it over the existing app; sign-in and data are kept.
+
+The Android app talks to Garmin directly. It has no backend, no analytics and no third-party health-data sharing. Garmin tokens and the optional Personal API key are encrypted with the Android Keystore. The APK is R8-minified and obfuscated, contains no service secrets, and is signed with APK Signature Scheme v2 and v3. Obfuscation raises the effort of reversing but does not make the APK unreversible; never treat an APK as a place for secrets. See the Android release notes for the APK SHA-256 and signing certificate fingerprint.
+
 ## Using it
 
 - **Several people:** click **+ Add person** to sign in another Garmin account. The buttons at the top switch between people, and the page shows whose account you're entering for.
@@ -31,7 +45,13 @@ The Garmin sign-in library is unofficial and sometimes breaks when Garmin change
 
 ## Privacy
 
+### Windows
+
 Everything runs on your own computer. Your password goes only to Garmin and is never stored. Login tokens are saved in `%USERPROFILE%\.garminconnect\profiles\`, one folder per person, and signing a person out deletes theirs. If something goes wrong, the installed app writes a log to `%USERPROFILE%\.garminconnect\body-metrics.log`.
+
+### Android
+
+Measurements are sent only to your Garmin Connect account. The Android app has no backend and no telemetry. Garmin tokens and the optional Personal API key are encrypted with device-bound Android Keystore keys and are removed on sign-out. The last measurement, goal and defaults are stored in the app's private storage. The Android release APK is signed with the same certificate for every release, so updates install over the previous version.
 
 ## Running from source
 
