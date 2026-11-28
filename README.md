@@ -41,7 +41,13 @@ The Android app talks to Garmin directly. It has no backend, no analytics and no
 
 ## Updates
 
+### Windows
+
 The Garmin sign-in library is unofficial and sometimes breaks when Garmin changes its login. When a fixed version is released, the app shows a banner with a download link. Run the new installer over the old one; everyone stays signed in.
+
+### Android
+
+The Android app does not update itself. Download a newer APK from the [Android releases](https://github.com/slipx06/garmin-body-metrics/releases?q=android) and install it over the existing app; sign-in and data are kept.
 
 ## Privacy
 
